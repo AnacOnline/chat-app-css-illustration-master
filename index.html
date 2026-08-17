@@ -2,123 +2,145 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Chat App CSS Illustration &amp; Real Interactive Chat</title>
+
+  <!-- Google Fonts: Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" />
-  
-  <title>Frontend Mentor | [Challenge Name Here]</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
 </head>
-<body class="position-relative">
-<div class="left-box"></div>
-<main class=" main-section container-fluid">
+<body>
 
-<div class="mobile-container shadow  bg-white position-absolute">
-  <div class="user-container  shadow position-absolute">
-    <div class="first-section">
-      <div class="white-space "></div>
-      <div class="user-status ">
-      <div class="left-status d-flex">
-      <div class="icon-container">
-      <a  class="user-icon"><i class="fas fa-chevron-left"></i></a>
+  <!-- Decorative Background Shapes -->
+  <div class="bg-shape-left" aria-hidden="true"></div>
+  <div class="bg-shape-right" aria-hidden="true"></div>
+
+  <!-- Main Container -->
+  <main class="app-wrapper">
+
+    <!-- Phone Mockup Frame (Real Interactive Chat) -->
+    <section class="phone-mockup-wrapper" aria-label="Mobile Chat Interface">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          
+          <!-- Camera Notch Cutout -->
+          <div class="phone-notch" aria-hidden="true"></div>
+
+          <!-- Chat Top Header -->
+          <header class="chat-header">
+            <div class="header-user-info">
+              <button id="backBtn" class="header-btn" title="Back" aria-label="Go back">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <img src="images/avatar.jpg" alt="Samuel Green" class="header-avatar">
+              <div class="header-details">
+                <span class="header-name">Samuel Green</span>
+                <span class="header-status">
+                  <span class="status-dot"></span> Available to Walk
+                </span>
+              </div>
+            </div>
+            
+            <div class="header-actions">
+              <button id="kebabMenuBtn" class="header-btn" title="More Options" aria-label="Open chat options menu">
+                <i class="fas fa-ellipsis-v"></i>
+              </button>
+
+              <!-- Dropdown Menu -->
+              <nav id="kebabDropdown" class="kebab-dropdown" aria-label="Chat options">
+                <button id="photosMenuBtn" class="dropdown-item">
+                  <i class="fas fa-camera"></i> Send Dog Photos
+                </button>
+                <button id="soundToggleBtn" class="dropdown-item">
+                  <i class="fas fa-volume-up"></i> Sound: ON
+                </button>
+                <button id="rateMenuBtn" class="dropdown-item">
+                  <i class="fas fa-star"></i> Rate Samuel
+                </button>
+                <div class="dropdown-divider"></div>
+                <button id="resetChatBtn" class="dropdown-item">
+                  <i class="fas fa-undo"></i> Reset Default Demo
+                </button>
+                <button id="clearChatBtn" class="dropdown-item" style="color: #e63946;">
+                  <i class="fas fa-trash-alt" style="color: #e63946;"></i> Clear Chat History
+                </button>
+              </nav>
+            </div>
+          </header>
+
+          <!-- Chat Messages Area (Dynamic & LocalStorage Persisted) -->
+          <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+            <!-- Rendered by app.js -->
+          </div>
+
+          <!-- Quick Suggestion Action Chips -->
+          <div class="chat-quick-chips" aria-label="Quick reply suggestions">
+            <button class="chip-btn" data-action="photo">📸 Dog Photos</button>
+            <button class="chip-btn" data-text="Can you make it at 3 PM? 🕒">🕒 3 PM Walk?</button>
+            <button class="chip-btn" data-action="book30">🐾 30m ($29)</button>
+            <button class="chip-btn" data-action="book60">⏳ 1hr ($49)</button>
+            <button class="chip-btn" data-text="Thank you so much! She loves you!">❤️ Thank you</button>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="chat-input-wrapper">
+            <form id="chatForm" class="chat-form" action="#" autocomplete="off">
+              <button type="button" id="attachBtn" class="chat-attach-btn" title="Attach dog photos" aria-label="Attach photo">
+                <i class="fas fa-paperclip"></i>
+              </button>
+              <input 
+                type="text" 
+                id="chatInput" 
+                class="chat-input" 
+                placeholder="Type a message…" 
+                aria-label="Chat message input"
+              >
+              <button type="submit" id="sendBtn" class="chat-send-btn" title="Send Message" aria-label="Send message">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
       </div>
-      <div class="image-container">
-        <img src="images/avatar.jpg" alt="userimage" class="user-image"> 
+    </section>
+
+    <!-- Right Side Information Column -->
+    <section class="content-section">
+      <h1 class="main-title">Simple booking</h1>
+      <p class="main-desc">
+        Stay in touch with our dog walkers through the chat interface. This makes it easy to 
+        discuss arrangements and make bookings. Once the walk has been completed you can rate 
+        your walker and book again all through the chat.
+      </p>
+      
+      <div class="feature-pills">
+        <span class="feature-badge"><i class="fas fa-bolt"></i> Real-time Chat</span>
+        <span class="feature-badge"><i class="fas fa-database"></i> LocalStorage Saved</span>
+        <span class="feature-badge"><i class="fas fa-dog"></i> Interactive Booking</span>
       </div>
-      <div class="user-details position-relative">
-        <p class="user-name">Samuel Green</p>
-        <p class="user-availability text-secondary position-absolute">Available to Walk</p> 
-      </div>
-      </div>
-      <div class="right-status">
-        <a  class="user-icon"><i class="fas fa-ellipsis-v"></i></a>
-      </div>
+    </section>
+
+  </main>
+
+  <!-- Attribution Footer -->
+  <footer>
+    <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" rel="noopener noreferrer">Frontend Mentor</a>. 
+      Coded by <a href="#" target="_blank" rel="noopener noreferrer">rockerbell</a>.
     </div>
+  </footer>
 
-  
-      </div>
-    <div class="second-section position-relative">
-      <div class="message first-message message-left message-left-color">
-        <p class="p-1">That sounds great. <br> I’d be happy with that.</p>
-      </div>
-      <div class="message second-message message-left  message-left-color">
-        <p class="p-1"> Could you send over some <br> pictures of your dog, please?</p>
-      </div>
-  
-      <div class="dog-pictures message-right">
-        <img src="images/dog-image-1.jpg"  class="dog-img" alt="first-image">
-        <img src="images/dog-image-2.jpg" class="dog-img" alt="second-image">
-        <img src="images/dog-image-3.jpg" class="dog-img" alt="third-image">
-      </div>
-        
-      <div class="message first-message message-right">
-        <p class="p-1">Here are a few pictures. She’s <br> a happy girl!</p>
-      </div>
-  
-      <div class="message second-message message-right ">
-        <p class="p-1">Can you make it? </p>
-      </div>  
-        
-      <div class="message forth-message message-left  message-left-color">
-        <p class="p-1">She looks so happy! The time <br> we discussed works. How  <br> long shall I take her out for? </p> 
-      </div>
-      
-      
-      <div class="message fifth-message message-left d-flex">
-        <a class="message-icon p-1"><i class="far fa-circle"></i></a>
-        <p class="p-1 text-white">30 minutes walk</p>
-        <p class="font-weight-bold p-1 text-white">29$</p>
-      </div> 
-      
-      <div class="message sixth-message message-left d-flex position-absolute mx-auto">
-        <a class="message-icon p-1"><i class="far fa-circle"></i></a>
-        <p class="p-1 text-white">1 hour walk</p>
-        <p class="font-weight-bold p-1 text-white">49$</p> 
-      </div> 
-
-      <div class="send-message d-flex  position-absolute">
-        <p class="text-secondary ">type message...</p>
-        <a href="#" ><i class="fas fa-chevron-circle-right"></i></a>
-      </div>
-      
-        
-     
-    </div>
-  
-  </div>
-
-</div>
-
-<div class="main-heading container-fluid text-center mt-4 mb-4  info">
-  <h1>Simple booking </h1>
-
-  <p class="paragraph">
-  Stay in touch with our dog walkers through the chat interface. This makes it easy to 
-  discuss arrangements and make bookings. Once the walk has been completed you can rate 
-  your walker and book again all through the chat. </p>
-  
-  
-
-</div>
-
-</main>
-<div class="right-box"></div>
-
-
-<footer>
-  <div class="attribution static-bottom">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank" class="font-weight-bold">Frontend Mentor</a>. 
-    Coded by <a href="#" class="font-weight-bold">rockerbell</a>.
-  </div>
-</footer>
-  
+  <!-- Application Script -->
+  <script src="app.js"></script>
 </body>
 </html>
